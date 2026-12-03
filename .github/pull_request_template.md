@@ -11,6 +11,6 @@ Describe what this PR introduces and the problem it solves.
 
 ## Checklist
 
-- [ ] Code follows standard Python best practices and zero external dependency policy.
-- [ ] Tests pass locally (`python -m unittest discover tests`).
+- [ ] Code follows idiomatic Go best practices and zero external dependency policy.
+- [ ] `go vet ./...` and tests pass locally (`go test -v ./...`).
 - [ ] Documentation updated if CLI flags or options were added/modified.

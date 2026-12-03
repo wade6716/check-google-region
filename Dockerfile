@@ -1,23 +1,28 @@
-FROM python:3.12-alpine
+FROM --platform=$BUILDPLATFORM golang:1.24-alpine AS builder
+
+WORKDIR /src
+
+COPY go.mod ./
+COPY cmd/ ./cmd/
+COPY internal/ ./internal/
+
+ARG TARGETOS=linux
+ARG TARGETARCH=amd64
+
+RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
+    go build -trimpath -ldflags="-s -w" -o /out/check-google-region ./cmd/check-google-region
+
+FROM alpine:3.21
 
 LABEL maintainer="wade <wade67168@gmail.com>"
 LABEL description="Monitor Google/YouTube IP region and send alerts on changes"
 
-WORKDIR /app
+RUN apk add --no-cache ca-certificates tzdata && mkdir -p /var/tmp
 
-# Copy source code and installation configuration
-COPY pyproject.toml README.md ./
-COPY src/ ./src/
-
-# Install directly using pip (zero external dependencies needed)
-RUN pip install --no-cache-dir .
-
-# Create persistent state directory
-RUN mkdir -p /var/tmp
+COPY --from=builder /out/check-google-region /usr/local/bin/check-google-region
 
 # Default environment variables
-ENV PYTHONUNBUFFERED=1 \
-    DAEMON_MODE=true \
+ENV DAEMON_MODE=true \
     CHECK_INTERVAL=3600 \
     INTERVAL=3600
 

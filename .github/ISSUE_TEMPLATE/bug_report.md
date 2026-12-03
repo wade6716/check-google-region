@@ -12,7 +12,7 @@ A clear and concise description of what the bug is.
 
 **Environment:**
 - OS: [e.g. Ubuntu 22.04 / Debian 12 / Windows 11]
-- Python Version: [e.g. 3.12.0]
+- Go Version / Binary Release: [e.g. go1.24 / v0.2.0 / Docker latest]
 - Mode: [e.g. CLI / Daemon / Docker / Cron]
 
 **To Reproduce**

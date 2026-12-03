@@ -1,30 +1,16 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
+# Go binaries & build artifacts
+/check-google-region
+/check-google-region.exe
+*.exe
+*.exe~
+*.dll
 *.so
-.Python
-build/
-develop-eggs/
+*.dylib
+*.test
+*.out
+coverage.*
 dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# Virtual environments
-.venv/
-venv/
-ENV/
-env/
+build/
 
 # IDE
 .idea/
@@ -35,3 +21,4 @@ env/
 # Environment variables & local state
 .env
 last_google_country.txt
+last_google_country.json

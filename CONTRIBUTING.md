@@ -4,7 +4,7 @@ Thank you for considering contributing to `check-google-region`!
 
 ## Development Setup
 
-This project uses modern Python standards with **zero third-party runtime dependencies**.
+This project is written in **Go** with **zero third-party runtime dependencies** (Go standard library only).
 
 1. Fork and clone the repository:
    ```bash
@@ -12,19 +12,19 @@ This project uses modern Python standards with **zero third-party runtime depend
    cd check-google-region
    ```
 
-2. Run with [uv](https://github.com/astral-sh/uv) or standard Python:
+2. Run locally with Go:
    ```bash
-   uv run check-google-region --check
+   go run ./cmd/check-google-region --check
    ```
 
 3. Run the unit test suite:
    ```bash
-   python -m unittest discover tests
+   go test -v ./...
    ```
 
 ## Pull Request Guidelines
 
-- Ensure all existing tests pass (`python -m unittest discover tests`).
-- Keep runtime dependencies at **zero** (standard library only).
+- Ensure `go vet ./...` and all tests pass (`go test -v ./...`).
+- Keep runtime dependencies at **zero** (Go standard library only).
 - Keep cross-platform compatibility intact (Windows, Linux, macOS).
 - Update the documentation (`README.md` and `README_EN.md`) if introducing new flags or configurations.
